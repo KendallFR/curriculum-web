@@ -1,0 +1,114 @@
+
+
+/* Selector de etiqueta */
+html, body { height: 100%; }
+/* Id selector ya usado en el HTML. Aquí se muestra otro uso con medidas en % */
+#contenedor { width: 90%; }
+/* Clase .destacado (selector de clase) */
+.destacado { font-weight: 700; font-size: 1.1rem; }
+/* Selector descendiente: aplica a párrafos dentro de .proyecto */
+.proyecto p { margin: 0.5em 0; }
+/* Selector hijo: aplica a elementos li que son hijos directos de ul */
+ul > li { list-style: square; }
+/* Interacción en celdas de tabla */
+td:hover { background: rgba(255,87,51,0.08); } /* uso de HEX en variable antes, ahora rgba con HEX interpretado */
+/* Se usan distintas unidades: px, em, rem, % */
+footer .pequena { font-size: 0.9em; margin-top: 1.5rem; }
+/* Propiedades del modelo de caja en una sección de ejemplo */
+.experiencia { border: 2px dashed #ccc; padding: 16px; margin: 20px 0; box-sizing: border-box; }
+
+/* nth-child ya definido en la hoja interna, aquí se añade otro ejemplo */
+table tbody tr:nth-child(odd) td { padding-left: 1rem; }
+
+/* Hover en enlaces (ya definido internamente) */
+a { color: var(--primary-rgb); text-decoration: none; }
+a:hover { opacity: 0.85; }
+
+/* Color por nombre requerido: se usa en un botón o enlace si pondria uno */
+.boton-accion { background: red; color: white; padding: 8px 12px; border-radius: 6px; display: inline-block; }
+
+/* Fin de estilos */
+
+/* Comentario CSS: estilos básicos para la estructura y tipografía */
+    :root{
+      --accent: #ff5733; /* color en HEX */
+      --primary-rgb: rgb(0,128,255); /* color en RGB */
+      --gap: 1.25rem; /* unidad rem usada globalmente */
+    }
+
+ /* Selector de etiqueta */
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      margin: 0;
+      padding: 2rem; /* unidad rem */
+      background: #f7f7f7; /*  uso HEX/ rgb; pero se solicita al menos un color por nombre, abajo se usará 'red' */
+    }
+
+
+      /* Selector de id */
+    #contenedor {
+      max-width: 1000px; /* unidad % o px */
+      margin: 2rem auto; /* centrado */
+      background: white;
+      padding: 1.5rem; /* modelo de caja: padding */
+      border: 2px solid var(--primary-rgb); /* muestra uso de RGB variable */
+      box-shadow: 0 0 0.5rem rgba(0,0,0,0.08);
+    }
+
+       /* Selector de clase */
+    .encabezado {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+
+          /* Selector descendiente */
+    header h1 { margin: 0 0 0.25rem 0; }
+
+    
+    /* Selector hijo */
+    ul > li { margin-bottom: 0.5rem; }
+
+
+        /* Estilos para la sección de contacto (odelo caja) */
+    .contacto {
+      border: 3px solid var(--accent); /* border aplicado */
+      padding: 4px; /* px */
+      margin-bottom: 1rem; /* px */
+      width: 100%;
+    }
+
+        /* Tabla estilizada */
+    table {
+      width: 100%;
+      border-collapse: collapse; /* requerido */
+      margin-top: 0.75rem;
+    }
+
+
+     th, td {
+      padding: 0.75rem; /* rem */
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+
+     /* nth-child para filas alternadas */
+    tbody tr:nth-child(odd){ background: #fff; }
+    tbody tr:nth-child(even){ background: #f2f2f2; }
+
+    /* :hover para resaltar fila */
+    tbody tr:hover{ background: #e8f4ff; }
+
+    /* Selectores interacción para enlaces */
+    a:hover { text-decoration: underline; color: red; } /* color por nombre */
+
+    /* Uso de pseudo-elementos y notas */
+    .nota small { display: block; }
+
+      /* Responsivo simple */
+    @media (max-width: 640px) {
+      body{ padding: 1rem; }
+      #contenedor{ padding: 1rem; }
+    }
